@@ -1,9 +1,13 @@
 #!/bin/bash
 
-curl -s "https://get.sdkman.io" | bash
+if [ ! -f "$HOME/.sdkman/bin/sdkman-init.sh" ]; then
+    rm -rf "$HOME/.sdkman"
+    zsh -c 'zsh -o nonomatch <(curl -s "https://get.sdkman.io")'
+fi
 
-source $HOME/.sdkman/bin/sdkman-init.sh
-
-sdk selfupdate force
-sdk install java 21.0.1-amzn
-sdk install gradle 8.5
+zsh -c '
+    source "$HOME/.sdkman/bin/sdkman-init.sh"
+    sdk selfupdate force
+    sdk install java 21.0.1-amzn
+    sdk install gradle 8.5
+'

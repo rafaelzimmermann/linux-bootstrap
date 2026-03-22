@@ -1,7 +1,9 @@
 #!/bin/bash
 
 detect_os() {
-    if [ -f /etc/os-release ]; then
+    if [[ "$(uname)" == "Darwin" ]]; then
+        export OS="macos"
+    elif [ -f /etc/os-release ]; then
         . /etc/os-release
         export OS="${ID}"
     else
@@ -12,15 +14,17 @@ detect_os() {
 
 pkg_update() {
     case "$OS" in
-        arch) sudo pacman -Syu --noconfirm ;;
-        *)    sudo apt update ;;
+        arch)   sudo pacman -Syu --noconfirm ;;
+        macos)  brew update ;;
+        *)      sudo apt update ;;
     esac
 }
 
 pkg_install() {
     case "$OS" in
-        arch) sudo pacman -S --noconfirm --needed "$@" ;;
-        *)    sudo apt install -y "$@" ;;
+        arch)   sudo pacman -S --noconfirm --needed "$@" ;;
+        macos)  brew install "$@" ;;
+        *)      sudo apt install -y "$@" ;;
     esac
 }
 

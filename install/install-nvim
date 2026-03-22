@@ -6,6 +6,9 @@ case "$OS" in
     arch)
         pkg_install neovim
         ;;
+    macos)
+        brew install neovim
+        ;;
     *)
         rm -rf /tmp/nvim
         wget https://github.com/neovim/neovim/releases/download/stable/nvim-linux64.tar.gz -O /tmp/nvim-linux64.tar.gz
@@ -16,6 +19,6 @@ case "$OS" in
         ;;
 esac
 
-source $HOME/.zshrc
-
-git clone https://github.com/NvChad/NvChad ~/.config/nvim --depth 1
+if [ ! -d "$HOME/.config/nvim" ]; then
+    git clone https://github.com/NvChad/NvChad ~/.config/nvim --depth 1
+fi

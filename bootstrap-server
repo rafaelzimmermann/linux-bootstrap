@@ -11,4 +11,7 @@ bash "$(dirname "$0")/config/config-tmux"
 bash "$(dirname "$0")/install/install-nvim"
 
 # Prevent server from going into sleep mode
-sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+case "$OS" in
+    macos) ;;
+    *) sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target ;;
+esac
