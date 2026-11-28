@@ -10,12 +10,24 @@ case "$OS" in
         brew install neovim
         ;;
     *)
-        rm -rf /tmp/nvim
-        wget https://github.com/neovim/neovim/releases/download/stable/nvim-linux64.tar.gz -O /tmp/nvim-linux64.tar.gz
-        tar -zxvf /tmp/nvim-linux64.tar.gz
-        sudo mv nvim-linux64 /opt/nvim-linux64
-        sudo chown -R /opt/nvim-linux64
-        ln -s /opt/nvim-linux64/bin/nvim $HOME/.local/bin/nvim
+        # Release assets are per-architecture and were renamed upstream:
+        # the old nvim-linux64.tar.gz (x86_64 only) no longer exists.
+        case "$(uname -m)" in
+            x86_64)       NVIM_ASSET="nvim-linux-x86_64.tar.gz" ;;
+            aarch64|arm64) NVIM_ASSET="nvim-linux-arm64.tar.gz" ;;
+            *)
+                echo "Unsupported architecture for Neovim release: $(uname -m)" >&2
+                exit 1
+                ;;
+        esac
+        NVIM_DIR="${NVIM_ASSET%.tar.gz}"
+        rm -rf "/tmp/$NVIM_DIR" "/tmp/$NVIM_ASSET" "/opt/$NVIM_DIR"
+        wget "https://github.com/neovim/neovim/releases/download/stable/$NVIM_ASSET" -O "/tmp/$NVIM_ASSET"
+        tar -C /tmp -zxvf "/tmp/$NVIM_ASSET"
+        sudo mv "/tmp/$NVIM_DIR" "/opt/$NVIM_DIR"
+        sudo chown -R "$USER:" "/opt/$NVIM_DIR"
+        mkdir -p "$HOME/.local/bin"
+        ln -sf "/opt/$NVIM_DIR/bin/nvim" "$HOME/.local/bin/nvim"
         ;;
 esac
 

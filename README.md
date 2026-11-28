@@ -91,6 +91,6 @@ Backs up a user's home directory via rsync, excluding paths listed in `config/rs
 | Distribution | Status |
 |---|---|
 | Arch Linux | Supported |
-| Debian / Ubuntu | Supported |
+| Debian / Ubuntu | Supported (x86_64 and arm64/aarch64, incl. Raspberry Pi OS) |
 
 Package installation is abstracted in `lib/pkg.sh` — `pkg_install`, `pkg_update`, and `aur_install` route to the correct package manager automatically.

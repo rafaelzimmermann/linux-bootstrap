@@ -2,10 +2,12 @@
 
 if [ ! -f "$HOME/.sdkman/bin/sdkman-init.sh" ]; then
     rm -rf "$HOME/.sdkman"
-    zsh -c 'zsh -o nonomatch <(curl -s "https://get.sdkman.io")'
+    # sdkman's installer and CLI are bash scripts; running them under zsh
+    # fails (zsh chokes on unquoted `==` in the installer).
+    curl -s "https://get.sdkman.io" | bash
 fi
 
-zsh -c '
+bash -c '
     source "$HOME/.sdkman/bin/sdkman-init.sh"
     sdk selfupdate force
     sdk install java 21.0.1-amzn

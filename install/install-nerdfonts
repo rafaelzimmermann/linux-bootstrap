@@ -34,10 +34,10 @@ EOF
         ;;
 esac
 
-NERD_FONTS_TMP=$(mktemp -d)
-trap "rm -rf $NERD_FONTS_TMP" EXIT
-git clone https://github.com/ryanoasis/nerd-fonts.git "$NERD_FONTS_TMP"
-(cd "$NERD_FONTS_TMP" && bash install.sh)
+# nerd-fonts' install.sh fetches the released font archives itself, so no
+# multi-GB repo clone is needed. A subcommand is required these days; bare
+# `install.sh` only prints usage.
+curl -fsSL https://raw.githubusercontent.com/ryanoasis/nerd-fonts/master/install.sh | bash -s -- install all
 
 if [[ "$OS" != "macos" ]]; then
     fc-cache -f -v
