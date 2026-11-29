@@ -21,7 +21,10 @@ case "$OS" in
                 ;;
         esac
         NVIM_DIR="${NVIM_ASSET%.tar.gz}"
-        rm -rf "/tmp/$NVIM_DIR" "/tmp/$NVIM_ASSET" "/opt/$NVIM_DIR"
+        rm -rf "/tmp/$NVIM_DIR" "/tmp/$NVIM_ASSET"
+        # /opt is root-owned; removing a previous install requires sudo,
+        # otherwise mv below nests the directory inside the old one.
+        sudo rm -rf "/opt/$NVIM_DIR"
         wget "https://github.com/neovim/neovim/releases/download/stable/$NVIM_ASSET" -O "/tmp/$NVIM_ASSET"
         tar -C /tmp -zxvf "/tmp/$NVIM_ASSET"
         sudo mv "/tmp/$NVIM_DIR" "/opt/$NVIM_DIR"
