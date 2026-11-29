@@ -45,6 +45,7 @@ Minimal headless setup. Installs `vim`, `htop`, `tmux`, `git`, `zsh`, `jq`, `cur
 | `install-nerdfonts` | Nerd Fonts (cloned + built from source) + Font Awesome on Arch |
 | `install-ohmyzsh` | Oh My Zsh |
 | `install-rust` | Rust via rustup |
+| `install-terminfo` | Client terminal terminfo entries (e.g. Ghostty) into `~/.terminfo` |
 | `install-vscode` | Visual Studio Code |
 | `install-xmrig` | XMRig (built from source) |
 | `install-yay` | yay AUR helper (Arch only) |

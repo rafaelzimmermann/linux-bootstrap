@@ -43,6 +43,7 @@ else
     sudo chsh -s /bin/zsh "$USER"
 fi
 
+bash "$(dirname "$0")/install/install-terminfo"
 bash "$(dirname "$0")/install/install-ohmyzsh"
 bash "$(dirname "$0")/install/install-rust"
 bash "$(dirname "$0")/config/config-python"

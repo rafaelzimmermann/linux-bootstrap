@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# Install terminfo entries shipped in config/assets into ~/.terminfo.
+#
+# Clients connecting with terminals that have no terminfo entry on
+# Debian/Ubuntu (e.g. Ghostty's xterm-ghostty) get a degraded zsh line
+# editor: backspace visually inserts spaces instead of erasing. Shipping
+# the entry on every node fixes interactive sessions from those clients.
+
+for src in "$(dirname "$0")/../config/assets/"*.terminfo; do
+    [ -f "$src" ] || continue
+    tic -x -o "$HOME/.terminfo" "$src" 2>/dev/null
+    echo "Installed terminfo: $(basename "$src")"
+done
