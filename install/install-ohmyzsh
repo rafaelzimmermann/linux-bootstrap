@@ -2,14 +2,34 @@
 
 source "$(dirname "$0")/../lib/pkg.sh"
 
-if [ -d "$HOME/.oh-my-zsh" ]; then
-    cp "$(dirname "$0")/../config/assets/robbyrussell.zsh-theme" "${HOME}/.oh-my-zsh/themes/"
-    exit 0
+if [ ! -d "$HOME/.oh-my-zsh" ]; then
+    pkg_install zsh curl
+
+    export KEEP_ZSHRC="yes"
+    # Install oh-my-zsh
+    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 fi
-
-pkg_install zsh curl
-
-export KEEP_ZSHRC="yes"
-# Install oh-my-zsh
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 cp "$(dirname "$0")/../config/assets/robbyrussell.zsh-theme" "${HOME}/.oh-my-zsh/themes/"
+
+# KEEP_ZSHRC makes the installer skip .zshrc setup entirely, so on a fresh
+# machine no .zshrc is created and zsh never loads oh-my-zsh. Make sure the
+# rc file exists and actually sources it.
+if ! grep -q "oh-my-zsh.sh" "$HOME/.zshrc" 2>/dev/null; then
+    if [ -f "$HOME/.zshrc" ]; then
+        # Prepend the oh-my-zsh block so lines that must stay last
+        # (e.g. sdkman) keep their position.
+        TMP_RC="$(mktemp)"
+        {
+            echo '# Oh My Zsh'
+            echo 'export ZSH="$HOME/.oh-my-zsh"'
+            echo 'ZSH_THEME="robbyrussell"'
+            echo 'plugins=(git)'
+            echo 'source $ZSH/oh-my-zsh.sh'
+            echo ''
+            cat "$HOME/.zshrc"
+        } > "$TMP_RC"
+        mv "$TMP_RC" "$HOME/.zshrc"
+    else
+        cp "$HOME/.oh-my-zsh/templates/zshrc.zsh-template" "$HOME/.zshrc"
+    fi
+fi
